@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortnite Sens Finder</title>
+<style>
+@font-face{font-family:Display;src:url(data:font/woff2;base64,DISPLAY_FONT)}
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,TEXT_FONT)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#c0ff47;--line:#303239;--muted:#a2a6b1}
+body{background:#0e0f13;color:#fafafa;font:14px Inter;margin:0}
+header{border-bottom:1px solid #25272e;background:#121318}
+nav,main{width:min(1190px,92%);margin:auto}
+nav,.row,button,label,.name,footer,a{display:flex;align-items:center;gap:9px}
+nav{height:70px}
+.logo,h1,h2,.name{font:26px/.96 Display;text-transform:uppercase}
+.logo{margin-right:auto}
+em{font-style:normal;color:var(--lime)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:none;justify-content:center;padding:0}
+svg.icon{width:18px;height:18px;stroke-width:1.8}
+button:hover,a:hover{color:var(--lime)}
+main{padding:42px 0}
+h1{font-size:clamp(46px,5vw,72px);margin:0}
+p,footer,small,nav button{color:var(--muted);line-height:1.55}
+p{margin:10px 0 0}
+.row{flex-wrap:wrap}
+.tools{margin:28px 0 20px}
+label,select,.favFilter{height:42px;border:1px solid var(--line);border-radius:9px;background:#191a20;padding:0 14px;font-size:13px}
+label{width:min(315px,100%);margin-right:auto;color:var(--muted)}
+label:focus-within{border-color:var(--lime)}
+input{width:100%;background:none;border:none;outline:none;color:white}
+input::placeholder{color:var(--muted)}
+select{appearance:none;padding-right:35px}
+.sort{position:relative}
+.sort svg{position:absolute;right:10px;top:12px;pointer-events:none}
+[aria-pressed=true]{color:var(--lime);border-color:#739a31}
+[aria-pressed=true] svg{fill:currentColor}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+article{position:relative;border-radius:16px;background:#191a20;border:1px solid #2c2e36;transition:.22s;min-width:0}
+.card{display:block;text-align:left;width:100%;border-radius:inherit;overflow:hidden;color:white!important}
+.art{height:clamp(132px,11.7vw,166px);position:relative;background:radial-gradient(ellipse at 50% 80%,color-mix(in srgb,var(--c) 40%,#121318),transparent 74%),linear-gradient(125deg,#111219,color-mix(in srgb,var(--c) 22%,#121318));overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;inset:0;background:var(--c);opacity:.17;clip-path:polygon(0 62%,45% 0,62% 0,0 85%,0 90%,68% 0,70% 0,0 96%,0 100%,60% 100%,100% 40%,100% 50%,67% 100%,71% 100%,100% 60%,100% 100%,0 100%)}
+.art:after{clip-path:none;background:radial-gradient(var(--c) 1px,transparent 1px) 0 0/6px 6px;mask-image:linear-gradient(120deg,#000,transparent 38%,transparent 70%,#000)}
+.mask{position:absolute;width:100%;height:91%;top:5%;color:var(--c);filter:drop-shadow(0 7px 7px #0006);transition:.32s}
+.star{position:absolute;top:12px;right:12px;background:#11131ac9;border-radius:50%;width:33px;height:33px}
+.preview{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:18px;background:#101015ef;color:white;padding:11px;font-size:12px;transform:translateY(102%);transition:.25s}
+article:has(.card:is(:hover,:focus-visible)){transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 25px #0005}
+.card:is(:hover,:focus-visible) .mask{transform:translateY(-12%) scale(.79)}
+.card:is(:hover,:focus-visible) .preview{transform:none}
+.body{padding:16px 19px 19px}
+.name{font-size:31px;justify-content:space-between}
+.name svg{color:var(--c);width:21px;height:21px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:15px}
+.stats span{display:grid;gap:5px;font-size:16px;font-weight:650}
+.stats span+span{border-left:1px solid #34353c;padding-left:16%}
+small{font-size:10px;letter-spacing:1px;font-weight:650;text-transform:uppercase}
+footer{justify-content:space-between;margin-top:25px;font-size:12px;flex-wrap:wrap}
+dialog{background:#191a20;color:white;border:1px solid #383a43;border-radius:20px;padding:30px;width:min(460px,94%);max-height:94vh}
+dialog::backdrop{background:#05060ad9;backdrop-filter:blur(6px)}
+h2{font-size:42px;margin:10px 0}
+#close{position:absolute;top:19px;right:19px;padding:6px}
+a{color:#ccc;font-size:13px;margin-top:19px}
+.line{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.values{margin:14px 0}
+.primary{background:var(--lime);padding:13px;color:#101015;border-radius:9px;font-weight:700;margin-top:20px;width:100%}
+.primary:hover{background:white;color:black}
+#empty{text-align:center;padding:60px 0}
+@media(max-width:1020px){#grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){#grid{grid-template-columns:repeat(2,1fr)}label{width:100%}}
+@media(max-width:525px){#grid{grid-template-columns:1fr}.tools{gap:5px}select,.favFilter{padding-left:8px;font-size:12px}main{padding-top:26px}.logo{font-size:21px}nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><nav><svg width="33" height="34" viewBox="0 0 34 34" fill="#c0ff47"><path d="M9 3H34L29 10H14L12 14H26L22 21H10L5 31H0L6 17H2Z"/><path d="M15 24H24L20 31H11Z"/></svg><div class="logo">Sens <em>Finder</em></div><button id="help">How it works</button></nav></header>
+<main>
+<h1>Fortnite <em>pro settings</em></h1>
+<p>Hover to preview aim settings. Select a player for the in-game setup guide.</p>
+<div class="row tools">
+<label><input type="search" aria-label="Search players" placeholder="Search players…" id="query"></label>
+<button class="favFilter" aria-pressed="false">Favorites</button>
+<div class="sort"><select id="dpi" aria-label="Reference DPI"><option value="">All DPI</option><option value="800">800 DPI</option><option value="1600">1600 DPI</option></select></div>
+<div class="sort"><select id="order" aria-label="Sort players"><option>Featured</option><option>Name A–Z</option><option>X eDPI ↑</option><option>X eDPI ↓</option></select></div>
+</div>
+<section id="grid"></section>
+<div id="empty" hidden>No matching players.<button class="primary">Show all players</button></div>
+<footer><span id="count" aria-live="polite"></span><span class="row" id="note">Reference DPI only · No game or system settings changed</span></footer>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close"></button><div id="content"></div></dialog>
+<script>
+const icons=ICON_DATA, players=PLAYER_DATA
+const $=selector=>document.querySelector(selector)
+const masks=[
+ // helmet
+ ['M50 5L77 16 90 35 86 65 76 49 72 76 50 95','M50 17L74 24 82 38 60 31 50 45M50 59L82 43 70 68 63 61 50 84','M53 59L74 50 68 57'],
+ // fox
+ ['M50 24L66 26 94 4 85 48 95 64 79 61 50 95','M50 67L62 41 86 16 77 49 87 55 68 54 50 92M50 35L60 29 50 51','M55 64L75 48 68 60M50 75H59L50 83'],
+ // owl
+ ['M50 24L95 9 85 39 95 34 83 71 50 94','M50 55L90 20 75 46 87 42 76 66 59 70 50 88M50 30L69 24 50 43','M58 55L79 45Q69 73 58 55'],
+ // crown
+ ['M50 4L70 33 96 18 83 61 50 93','M50 19L69 47 87 31 76 57 50 83M50 36L58 49 50 59','M50 65L73 53 50 76'],
+ // tiger
+ ['M50 11L68 19 90 11 85 41 95 59 82 56 88 72 75 68 50 94','M50 15L57 18 50 39M62 22L72 27 54 45M50 73L60 52 81 36 72 56 84 62 66 61 58 82 50 85','M56 61L72 49 67 58M50 70L58 69 50 78'],
+ // viper
+ ['M50 7L76 15 95 36 84 72 67 59 50 94','M50 16L74 22 88 38 81 55 76 38 50 49M50 62L70 52 50 87','M53 45L72 33 67 43M59 63L66 59 57 77'],
+ // wings
+ ['M50 20L61 31 98 7 90 34 68 46 93 40 81 59 65 62 80 67 50 93','M50 28L61 43 88 21 56 61 50 84M59 71L73 67 57 81','M50 41L55 48 50 62'],
+ // knight
+ ['M50 5L83 22 90 60 74 53 79 74 50 95','M50 13L76 28 82 43 50 32M50 53L76 44 65 59 70 73 50 89','M53 57L68 51 57 60M53 66L61 61 55 81']
+]
+function emblem(i){
+ const half=masks[i].map((d,k)=>'<path fill="'+['currentColor','#10111a','#fff'][k]+'" d="'+d+'Z"/>').join('')
+ return '<svg class="mask" viewBox="0 0 100 100" aria-hidden="true">'+half+'<g transform="translate(100) scale(-1 1)">'+half+'</g></svg>'
+}
+const fav=$('.favFilter'),query=$('#query'),dpi=$('#dpi'),order=$('#order'),dialog=$('dialog')
+let saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.favorites||'[]'))}catch{}
+fav.insertAdjacentHTML('afterbegin',icons.star)
+$('label').insertAdjacentHTML('afterbegin',icons.search)
+$('#help').insertAdjacentHTML('afterbegin',icons['info-circle'])
+$('#note').insertAdjacentHTML('afterbegin',icons.mouse)
+document.querySelectorAll('.sort').forEach(el=>el.insertAdjacentHTML('beforeend',icons['chevron-down']))
+$('#close').innerHTML=icons.x
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog){
+ const r=dialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+}}
+const onlyFav=()=>fav.ariaPressed==='true'
+const edpi=p=>p[2]*p[3]/100
+function render(){
+ const list=players.filter(([name,,ref])=>
+ (!onlyFav()||saved.has(name))&&(!dpi.value||+dpi.value===ref)&&name.toLowerCase().includes(query.value.trim().toLowerCase()))
+ if(order.selectedIndex)list.sort((a,b)=>order.selectedIndex===1?a[0].localeCompare(b[0]):(edpi(a)-edpi(b))*(order.selectedIndex===2?1:-1))
+ $('#count').textContent=list.length+' of '+players.length+' players'
+ $('#empty').hidden=!!list.length
+ $('#grid').replaceChildren()
+ for(const player of list){
+  const [name,color,ref,x,y,target,scope]=player
+  const el=document.createElement('article')
+  el.style.setProperty('--c','#'+color)
+  el.innerHTML=`<button class="card" aria-label="Open ${name} setup"><div class="art">${emblem(players.indexOf(player))}
+   <div class="preview"><span>Target <b>${target}%</b></span><span>Scope <b>${scope}%</b></span></div></div>
+   <div class="body"><div class="name">${name}${icons['arrow-up-right']}</div>
+   <div class="stats"><span><small>X-axis</small>${x}%</span><span><small>Y-axis</small>${y}%</span><span><small>DPI</small>${ref}</span></div></div></button>
+   <button class="star" aria-label="Favorite ${name}" aria-pressed="${saved.has(name)}">${icons.star}</button>`
+  el.firstChild.onclick=()=>guide(player)
+  el.lastChild.onclick=()=>{
+   if(saved.has(name))saved.delete(name)
+   else saved.add(name)
+   try{localStorage.favorites=JSON.stringify([...saved])}catch{}
+   el.lastChild.ariaPressed=String(saved.has(name))
+   if(onlyFav())render()
+  }
+  $('#grid').append(el)
+ }
+}
+fav.onclick=()=>{fav.ariaPressed=String(!onlyFav());render()}
+query.oninput=dpi.onchange=order.onchange=render
+$('#empty button').onclick=()=>{query.value=dpi.value='';order.selectedIndex=0;fav.ariaPressed='false';render()}
+function show(html){
+ $('#content').innerHTML=html
+ dialog.showModal()
+ dialog.scrollTop=0
+}
+$('#help').onclick=()=>show(`<h2 id="title">How it works</h2>
+<p>Choose a player and enter their percentages manually under Fortnite’s Mouse and Keyboard settings. Save your old values first if you want to switch back.</p>
+<p>Epic’s troubleshooting guide mentions GameUserSettings.ini but gives no sensitivity keys. Without verified keys, Finder never writes to Fortnite files.</p>
+<p>DPI is for reference. The same percentages can feel different at another DPI. X eDPI compares horizontal speed using DPI × X-axis percentage ÷ 100.</p>
+<p>Profiles are snapshots from ProSettings. Stars save favorites locally when storage is available.</p>
+<a href="https://www.epicgames.com/help/c-34254770/c-38015632/fortnite-a22311370" target="_blank" rel="noopener">Epic Games support ${icons['external-link']}</a>`)
+function guide([name,color,ref,...values]){
+ const labels=['X-Axis','Y-Axis','Targeting','Scope','Building','Editing']
+ const rows=values.map((v,i)=>[labels[i],v===null?'Leave unchanged':v+'%'])
+ const plain=rows.map(row=>row.join('   ')).join('\n')
+ show(`<small>Manual setup · ${ref} DPI reference</small><h2 id="title" style="color:#${color}">${name}</h2>
+ <p>In Fortnite, open <b>Settings → Mouse and Keyboard</b>. Enter these sensitivities, then select <b>Apply</b>.</p>
+ <div class="values">${rows.map(([label,value])=>'<div class="line">'+label+'<b>'+value+'</b></div>').join('')}</div>
+ <p>Only the percentages are copied. Your DPI and game files stay untouched.</p>
+ <button id="copy" class="primary" aria-live="polite">${icons.copy} Copy sensitivities</button>
+ <a href="https://prosettings.net/players/${name.toLowerCase()}/" target="_blank" rel="noopener">View ${name} on ProSettings ${icons['external-link']}</a>`)
+ const copy=$('#copy')
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(plain);copy.innerHTML=icons.check+' Copied for manual entry'}
+  catch{const area=document.createElement('textarea');area.rows=6;area.style.width='100%';area.readOnly=true;area.value=plain;copy.replaceWith(area);area.select();area.insertAdjacentHTML('beforebegin','Press Ctrl+C to copy')}
+ }
+}
+render()
+</script></html>
